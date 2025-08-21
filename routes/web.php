@@ -1,18 +1,15 @@
 <?php
 
-use App\Http\Controllers\ContactController;
-use App\Http\Controllers\ExemploController;
-use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::view('/', 'welcome');
 
-Route::get('/exemplo', action: [ExemploController::class, 'index']);
+Route::view('dashboard', 'dashboard')
+    ->middleware(['auth', 'verified'])
+    ->name('dashboard');
 
-Route::get('/contato', [ContactController::class, 'index']);
+Route::view('profile', 'profile')
+    ->middleware(['auth'])
+    ->name('profile');
 
-Route::post('/contato-salvar', [ContactController::class, 'storeDataEncrypt'])->name('contato.salvar');
-
-Route::get('/produtos', [ProductController::class, 'index'])->name('produtos.index');
+require __DIR__.'/auth.php';
